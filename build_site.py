@@ -15,6 +15,7 @@ suite, and with the 2026 "dark mode as a core identity" web trend the owner
 asked to follow.
 """
 import os
+from urllib.parse import quote as urlquote
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 PRODUCTS_DIR = os.path.join(OUT_DIR, "products")
@@ -72,6 +73,7 @@ PRODUCTS = [
             "doesn’t have to use your software.",
         ],
         "buy_url": "",
+        "quickstart": "Film Budget Builder - Quickstart.pdf",
     },
     {
         "slug": "episodic-series-budget-builder",
@@ -95,6 +97,7 @@ PRODUCTS = [
             "per season, a detail that’s easy to miss and expensive to get wrong.",
         ],
         "buy_url": "",
+        "quickstart": "Episodic Series Budget Builder - Quickstart.pdf",
     },
     {
         "slug": "schedule-builder",
@@ -116,6 +119,7 @@ PRODUCTS = [
             "budget builders and Paperwork Tracker can read directly.",
         ],
         "buy_url": "",
+        "quickstart": "Schedule Builder - Quickstart.pdf",
     },
     {
         "slug": "paperwork-tracker",
@@ -138,6 +142,7 @@ PRODUCTS = [
             "chronological list, each one cited to where it actually comes from.",
         ],
         "buy_url": "",
+        "quickstart": "Paperwork Filler — Quickstart.pdf",
     },
     {
         "slug": "residuals-revenue-tracker",
@@ -160,6 +165,7 @@ PRODUCTS = [
             "the side of the business every other tool in this category ignores.",
         ],
         "buy_url": "",
+        "quickstart": "Residuals & Self-Distribution Revenue Tracker - Quickstart.pdf",
     },
 ]
 
@@ -339,6 +345,12 @@ CSS = """
   .btn.primary:hover{ border-color:var(--gold); text-decoration:none; }
   .btn.disabled{ background:var(--surface); color:var(--text-faint); border-color:var(--line); cursor:not-allowed; }
   .btn-note{ display:block; margin-top:10px; font-family:var(--f-util); font-size:11.5px; color:var(--text-faint); }
+  /* Secondary, lower-emphasis action under the main Buy CTA -- see exactly how
+     the tool works, free, before buying. Deliberately quieter than .btn.primary
+     (transparent bg, thinner presence) so Buy stays the one thing that pops. */
+  .quickstart-line{ text-align:center; margin:14px 0 0; }
+  .btn.secondary{ background:transparent; color:var(--text-dim); font-size:13.5px; padding:10px 20px; }
+  .btn.secondary:hover{ border-color:var(--gold-dim); color:var(--text); text-decoration:none; }
 
   footer{ text-align:center; margin-top:64px; font-size:12.5px; color:var(--text-faint);
     font-family:var(--f-util); border-top:1px solid var(--line); padding-top:22px; }
@@ -380,6 +392,7 @@ def brandline(depth="", current=""):
         link("All Tools", f"{depth}index.html", "home"),
         link("About", f"{depth}about.html", "about"),
         link("Help", f"{depth}help.html", "help"),
+        link("Troubleshooting", f"{depth}troubleshooting.html", "troubleshooting"),
         link("FAQ", f"{depth}faq.html", "faq"),
         link("Terms", f"{depth}terms.html", "terms"),
         link("Contact", f"{depth}contact.html", "contact"),
@@ -401,6 +414,7 @@ def footer(depth=""):
     One-time purchase &mdash; no subscription, no account, no cloud.<br>
     <span class="footer-links"><a href="{depth}about.html">About</a> &middot;
     <a href="{depth}help.html">Help</a> &middot;
+    <a href="{depth}troubleshooting.html">Troubleshooting</a> &middot;
     <a href="{depth}faq.html">FAQ</a> &middot;
     <a href="{depth}terms.html">Terms of Sale</a> &middot;
     <a href="{depth}contact.html">Contact</a> &middot;
@@ -520,6 +534,15 @@ for p in PRODUCTS:
     else:
         cta = f'<span class="btn disabled">Buy the {p["price"]} 2026-2027 Edition</span>\n        <span class="btn-note">Store link goes live at launch.</span>'
 
+    quickstart_block = ""
+    if p.get("quickstart"):
+        qs_href = "../downloads/" + urlquote(p["quickstart"])
+        quickstart_block = f"""
+      <div class="quickstart-line">
+        <a class="btn secondary" href="{qs_href}">Download the free quickstart (PDF)</a>
+        <span class="btn-note">See exactly how it works before you buy — one page, no signup.</span>
+      </div>"""
+
     hero_block = f"""<div class="void-wrap fade-2">
       <div class="void-glow"></div>
       <div class="void-float"><picture>
@@ -554,6 +577,7 @@ for p in PRODUCTS:
       <div class="cta-row">
         {cta}
       </div>
+      {quickstart_block}
 
       {footer(depth="../")}
     </div>
@@ -724,6 +748,110 @@ help_html = f"""<!DOCTYPE html>
 with open(os.path.join(OUT_DIR, "help.html"), "w") as f:
     f.write(help_html)
 print("help.html written")
+
+# ------------------------------------------------------------------
+# troubleshooting.html — symptoms that come from a browser/OS/sync quirk,
+# not a bug in the tool. Grounded in two things: (1) QA passes that found a
+# real, recurring gap (a duplicate tab silently overwriting unsaved work)
+# and built a fix for it, now live in Schedule Builder, Paperwork Filler,
+# and both Pitch One-Pager Generators; and (2) an actual beta-test report
+# (a newly created scene appearing "stuck"/undraggable) that traced back to
+# the same duplicate-tab mechanism landing a background tab's stale save
+# mid-drag. Keep this page in sync with the tools: if a symptom here gets
+# fixed in code, move it out of "can't fix in code" and say so plainly.
+# ------------------------------------------------------------------
+
+troubleshooting_html = f"""<!DOCTYPE html>
+<html lang="en">
+{head("Troubleshooting — Slate & Ledger", "Common setup-related issues across the Slate & Ledger tools, and how to fix or avoid each one.")}
+<body style="--bg-image:url('img/bg-filmset.jpg')">
+  <div class="fade-1">{brandline(current="troubleshooting")}</div>
+  <div class="wrap">
+    <h1 class="page-title fade-1">Troubleshooting</h1>
+
+    <div class="fade-3 prose">
+      <p style="text-align:center">Every tool here runs entirely in your browser, with no server and no
+      account — which is great for privacy, but it means a few things that are really about your browser,
+      your OS, or a cloud-sync app can look like a bug in the tool. This page covers the ones we've actually
+      seen, grouped by what we can do about them.</p>
+
+      <h2>Fixed in the tools themselves</h2>
+      <p><strong>Symptom: a second tab or window of the same tool silently overwrote what you just typed,
+      or a card/scene suddenly looked stuck and wouldn't drag.</strong> Every tool that autosaves to your
+      browser (Schedule Builder, Paperwork Filler, both Pitch One-Pager Generators) now watches for another
+      copy of itself open on the same file and tells you right away — a banner appears within a few seconds
+      saying the project looks open elsewhere, before any work gets lost. Schedule Builder also self-heals if
+      a drag gesture ever gets interrupted (losing focus mid-drag, a trackpad hiccup) instead of needing a
+      reload. <strong>What to do if you still see the banner:</strong> close every other tab/window of that
+      same file and keep just one open per project.</p>
+      <figure style="margin:16px auto;max-width:420px;text-align:center">
+        <img src="img/troubleshooting/duplicate_tab_warning.png" alt="The 'this project already looks open in another tab or window' warning banner"
+          style="max-width:100%;border:1px solid #3a3424;border-radius:8px">
+        <figcaption style="font-size:12px;color:#8a8470;margin-top:6px">What the warning looks like &mdash;
+        close the other tab/window, then keep working in just this one.</figcaption>
+      </figure>
+
+      <h2>Common causes, with a quick fix</h2>
+
+      <p><strong>A print or export window never appeared.</strong> Your browser's pop-up blocker caught it.
+      Look for a small "pop-up blocked" icon in the address bar and allow pop-ups for the page, then click
+      the button again. (Most exports in this suite download a file directly instead of opening a print
+      window for exactly this reason — this only affects the few that still use a print dialog, like
+      Schedule Builder's Call Sheet.)</p>
+      <figure style="margin:16px auto;max-width:420px;text-align:center">
+        <img src="img/troubleshooting/popup_blocked_message.png" alt="The 'Your browser blocked the print window' message"
+          style="max-width:100%;border:1px solid #3a3424;border-radius:8px">
+        <figcaption style="font-size:12px;color:#8a8470;margin-top:6px">What it looks like when this happens
+        &mdash; allow pop-ups for the page, then click the button again.</figcaption>
+      </figure>
+
+      <p><strong>Your changes were there a minute ago and now the tool looks empty, or an old version of
+      your work came back.</strong> Check you're opening the same file you were working in, not a second
+      copy. Browsers and cloud-sync tools both create duplicates without asking — a re-download becomes
+      <code>Schedule Builder (1).html</code>, and iCloud Drive/Dropbox/OneDrive can split a file into
+      <code>filename.html</code> and <code>filename (conflicted copy — your name's MacBook).html</code> if it
+      was open on two devices, or still syncing, at the same moment you saved. Use Finder/Explorer's search
+      to check for more than one copy of the file, confirm the modified date matches when you last worked in
+      it, and keep the one real copy going forward — don't keep working across more than one.</p>
+
+      <p><strong>Nothing you type seems to save at all, every single time, not just after a reload.</strong>
+      Private/incognito browsing blocks the autosave storage these tools use, by design — the browser is
+      doing what it's supposed to. Use a normal (non-private) window, or remember to use each tool's own
+      <em>Save project</em> button and keep the downloaded file.</p>
+
+      <p><strong>A drag doesn't do quite what you clicked.</strong> Browser zoom and OS display scaling both
+      shift where your click actually lands relative to what you see. Reset zoom to 100% (<code>Cmd/Ctrl +
+      0</code>) if a drag feels "off."</p>
+
+      <h2>Can't fix on our end — here's what's happening and what to do</h2>
+      <div class="callout">These aren't bugs we can patch; they're how your browser, OS, or sync software
+      behaves by design. Knowing the cause is usually enough to work around it.</div>
+      <p><strong>A trackpad gesture (two/three-finger swipe) interrupts a drag partway through.</strong> Some
+      laptop trackpads interpret certain gestures as an OS-level action (switching desktops, swiping back)
+      mid-drag, which can end the drag early. Use a plain single-finger click-and-hold-and-move, or the
+      tool's click-to-place alternative where one exists, instead of a fast trackpad swipe.</p>
+      <p><strong>A browser extension (ad blocker, privacy tool, script blocker) changes how a page behaves.</strong>
+      These can block the local storage or scripts a tool needs to autosave or render correctly, with no
+      error message pointing to the real cause. Try the tool in a private window with extensions off, or a
+      different browser, to confirm — if that fixes it, allow the page in that extension's settings.</p>
+      <p><strong>A very old browser version is missing something the tool needs.</strong> These tools are
+      built for current Chrome, Safari, Firefox, and Edge. An outdated browser can silently fail a feature
+      instead of showing an error. Update your browser if something looks broken only for you.</p>
+
+      <h2>Still stuck?</h2>
+      <p style="text-align:center">Email <a href="mailto:hello@slateandledger.net">hello@slateandledger.net</a>
+      with which tool, what you were doing, and what happened instead (a screenshot or screen recording
+      helps a lot) &mdash; a real person reads every message.</p>
+
+      {footer()}
+    </div>
+  </div>
+</body>
+</html>
+"""
+with open(os.path.join(OUT_DIR, "troubleshooting.html"), "w") as f:
+    f.write(troubleshooting_html)
+print("troubleshooting.html written")
 
 # ------------------------------------------------------------------
 # faq.html — quick suite-wide answers. Reuses the per-product FAQs already
