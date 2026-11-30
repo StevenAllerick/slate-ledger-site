@@ -117,6 +117,10 @@ PRODUCTS = [
             "Drag scenes onto shoot days on a real color-coded stripboard, or click Auto-arrange for a starting "
             "point. Exports a stripboard, a Day Out of Days, a one-line schedule, and the schedule.csv the "
             "budget builders and Paperwork Tracker can read directly.",
+            "Beyond that CSV, the project file you save here is itself an import file for the rest of the "
+            "suite — no new export step, no new format. Paperwork Tracker can read it directly for your "
+            "company info, full cast and crew, every location, and the whole shooting schedule. Either Budget "
+            "Seeder can pull your cast straight out of it, too. One file, reused — not retyped.",
         ],
         "buy_url": "",
         "quickstart": "Schedule Builder - Quickstart.pdf",
@@ -140,6 +144,9 @@ PRODUCTS = [
             "For the forms the unions don’t provide a fillable version of at all, it generates a clean, "
             "correct equivalent. And the workbook itself tracks every deadline across every union in one "
             "chronological list, each one cited to where it actually comes from.",
+            "The Filler also reads a Schedule Builder project file directly — company info, your full cast "
+            "and crew, every location, and the whole shooting schedule come in at once. If you already built "
+            "that in Schedule Builder, you're not re-typing it here.",
         ],
         "buy_url": "",
         "quickstart": "Paperwork Filler — Quickstart.pdf",
@@ -462,6 +469,9 @@ index_html = f"""<!DOCTYPE html>
       <div class="status-chip" style="top:44%; right:6%; animation-delay:4.4s;">
         <span class="ok">&#10003;</span> Residual logged
       </div>
+      <div class="status-chip" style="bottom:4%; left:1%; animation-delay:6.4s;">
+        <span class="ok">&#10003;</span> Cast list carried over
+      </div>
     </div>
 
     <div class="fade-3">
@@ -475,6 +485,12 @@ index_html = f"""<!DOCTYPE html>
       <div class="tools">
 {tool_cards}
       </div>
+
+      <p class="subhead" style="max-width:680px">The suite is also built so you don&rsquo;t type the
+        same thing twice. Save a project in Schedule Builder, and that same file &mdash; the one
+        you were already saving &mdash; can seed Paperwork Tracker with your company info, full
+        cast and crew, every location, and the whole shooting schedule, or seed either Budget
+        Seeder with your cast straight off the page. Nothing new to export.</p>
 
       <div class="pitch">We know we could charge more. We built these to get more films made &mdash;
         make your fucking film.</div>
