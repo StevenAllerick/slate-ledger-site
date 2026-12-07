@@ -334,6 +334,14 @@ CSS = """
   .price-line{ text-align:center; margin:40px 0 18px; }
   .price-line .amt{ font-family:var(--f-head); letter-spacing:.02em; font-size:48px; color:var(--gold); }
   .price-line .note{ display:block; font-family:var(--f-util); font-size:13px; color:var(--text-faint); margin-top:4px; }
+  .notify{ text-align:center; max-width:520px; margin:8px auto 0; padding:26px 28px; border:1px solid var(--line);
+    border-radius:10px; background:var(--surface); }
+  .notify-kicker{ margin:0 0 6px; font-family:var(--f-head); letter-spacing:.14em; text-transform:uppercase;
+    font-size:12px; color:var(--gold); }
+  .notify-head{ margin:0 0 10px; font-family:var(--f-head); font-weight:700; letter-spacing:.01em;
+    text-transform:uppercase; font-size:21px; color:var(--text); }
+  .notify-sub{ margin:0 0 18px; font-family:var(--f-body); font-size:15px; color:var(--text-dim);
+    text-transform:none; letter-spacing:0; -webkit-text-stroke:0; }
   /* ---- "For actors" block: links to Thoughtline, which has its own look on its own pages ---- */
   .actors{ display:flex; align-items:center; gap:18px; margin:26px 0 8px; padding:18px 20px; border:1px solid var(--line);
     border-radius:10px; background:var(--surface); color:var(--text); text-decoration:none; text-transform:none; letter-spacing:0; }
@@ -500,6 +508,15 @@ index_html = f"""<!DOCTYPE html>
         <span class="note">the full suite, once &mdash; buy two tools and the other three are basically free</span>
       </div>
 
+      <div class="notify">
+        <p class="notify-kicker">Store opens soon</p>
+        <h2 class="notify-head">Not live for purchase yet &mdash; get told the day it is</h2>
+        <p class="notify-sub">No account, no spam, no list we sell. Send us your email and we'll write you
+          once, the day the store opens. That's it.</p>
+        <a class="btn primary" href="mailto:hello@slateandledger.net?subject=Notify%20me%20when%20the%20store%20opens&body=Let%20me%20know%20when%20the%20Slate%20%26%20Ledger%20store%20is%20live.">Email us to get notified</a>
+        <span class="btn-note">Opens your email client, addressed to hello@slateandledger.net</span>
+      </div>
+
       <hr class="rule">
 
       <a class="actors" href="thoughtline/index.html">
@@ -547,8 +564,16 @@ for p in PRODUCTS:
 
     if p["buy_url"]:
         cta = f'<a class="btn primary" href="{p["buy_url"]}">Buy the {p["price"]} 2026-2027 Edition</a>'
+        notify_block = ""
     else:
         cta = f'<span class="btn disabled">Buy the {p["price"]} 2026-2027 Edition</span>\n        <span class="btn-note">Store link goes live at launch.</span>'
+        notify_block = f"""
+      <div class="notify">
+        <p class="notify-kicker">Store opens soon</p>
+        <h2 class="notify-head">Get told the day {p['name']} is live</h2>
+        <p class="notify-sub">No account, no spam. One email, the day the store opens.</p>
+        <a class="btn primary" href="mailto:hello@slateandledger.net?subject=Notify%20me%20when%20the%20store%20opens&body=Let%20me%20know%20when%20{urlquote(p['name'])}%20is%20live.">Email us to get notified</a>
+      </div>"""
 
     quickstart_block = ""
     if p.get("quickstart"):
@@ -594,6 +619,7 @@ for p in PRODUCTS:
         {cta}
       </div>
       {quickstart_block}
+      {notify_block}
 
       {footer(depth="../")}
     </div>
