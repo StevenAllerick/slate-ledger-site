@@ -74,6 +74,8 @@ PRODUCTS = [
         ],
         "buy_url": "",
         "quickstart": "Film Budget Builder - Quickstart.pdf",
+        "screenshot": "micro-budget-film-budget-builder.png",
+        "screenshot_caption": "The real Top Sheet, from the actual 2026-2027 Edition workbook.",
     },
     {
         "slug": "episodic-series-budget-builder",
@@ -98,6 +100,8 @@ PRODUCTS = [
         ],
         "buy_url": "",
         "quickstart": "Episodic Series Budget Builder - Quickstart.pdf",
+        "screenshot": "episodic-series-budget-builder.png",
+        "screenshot_caption": "The real Season Top Sheet — season total and the per-episode grid, together.",
     },
     {
         "slug": "schedule-builder",
@@ -124,6 +128,9 @@ PRODUCTS = [
         ],
         "buy_url": "",
         "quickstart": "Schedule Builder - Quickstart.pdf",
+        "screenshot": "schedule-builder.png",
+        "screenshot_caption": "The real stripboard — a sample script, auto-arranged, color-coded strips and all.",
+        "screenshot_dark": True,
     },
     {
         "slug": "paperwork-tracker",
@@ -150,6 +157,8 @@ PRODUCTS = [
         ],
         "buy_url": "",
         "quickstart": "Paperwork Filler — Quickstart.pdf",
+        "screenshot": "paperwork-tracker.png",
+        "screenshot_caption": "The real Timeline — By Union tab. Every deadline's source is right there in the sheet.",
     },
     {
         "slug": "residuals-revenue-tracker",
@@ -173,6 +182,8 @@ PRODUCTS = [
         ],
         "buy_url": "",
         "quickstart": "Residuals & Self-Distribution Revenue Tracker - Quickstart.pdf",
+        "screenshot": "residuals-revenue-tracker.png",
+        "screenshot_caption": "The real per-performer grid — every SAG-AFTRA revenue category, side by side.",
     },
 ]
 
@@ -334,6 +345,12 @@ CSS = """
   .price-line{ text-align:center; margin:40px 0 18px; }
   .price-line .amt{ font-family:var(--f-head); letter-spacing:.02em; font-size:48px; color:var(--gold); }
   .price-line .note{ display:block; font-family:var(--f-util); font-size:13px; color:var(--text-faint); margin-top:4px; }
+  .screenshot-frame{ max-width:66ch; margin:30px auto 0; padding:10px; border:1px solid var(--line);
+    border-radius:10px; background:#ffffff; }
+  .screenshot-frame img{ display:block; width:100%; height:auto; border-radius:4px; }
+  .screenshot-frame.dark{ background:var(--bg); }
+  .screenshot-caption{ margin:10px 2px 2px; font-family:var(--f-util); font-size:13px; color:var(--text-dim);
+    text-transform:none; letter-spacing:0; -webkit-text-stroke:0; text-align:center; }
   .notify{ text-align:center; max-width:520px; margin:8px auto 0; padding:26px 28px; border:1px solid var(--line);
     border-radius:10px; background:var(--surface); }
   .notify-kicker{ margin:0 0 6px; font-family:var(--f-head); letter-spacing:.14em; text-transform:uppercase;
@@ -592,6 +609,15 @@ for p in PRODUCTS:
       </picture></div>
     </div>"""
 
+    screenshot_block = ""
+    if p.get("screenshot"):
+        frame_class = "screenshot-frame dark" if p.get("screenshot_dark") else "screenshot-frame"
+        screenshot_block = f"""
+      <div class="{frame_class}">
+        <img src="../img/screenshots/{p['screenshot']}" alt="A real screenshot of {p['name']}" loading="lazy">
+        <p class="screenshot-caption">{p['screenshot_caption']}</p>
+      </div>"""
+
     page = f"""<!DOCTYPE html>
 <html lang="en">
 {head(f"{p['name']} — Slate & Ledger", p["subhead"], depth="../")}
@@ -610,6 +636,7 @@ for p in PRODUCTS:
       <div class="body-copy">
 {paras}
       </div>
+      {screenshot_block}
 
       <div class="price-line">
         <span class="amt">{p['price']}</span>
