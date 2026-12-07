@@ -693,6 +693,20 @@ about_html = f"""<!DOCTYPE html>
 
       <p>You've got them now. So make your fucking film.</p>
 
+      <h2>Who built this</h2>
+      <p>Slate &amp; Ledger isn't a company with a sales team and a product roadmap committee. It's built
+      by one person &mdash; Steven Allerick, through The Allerick Dynasty Inc. &mdash; who got tired of
+      watching good, broke productions either overpay for software built for studios or wing it with a
+      blank spreadsheet and hope.</p>
+      <div class="callout">DRAFT NOTE (not for the live site): this paragraph is the one part of this
+      page I'm not writing for you, because I'd be inventing your own history to do it. Swap this whole
+      callout for 1&ndash;2 real sentences &mdash; a production you've worked on, what you were doing
+      when you first needed a tool like this, how long you've been doing this. Keep it short and in the
+      same direct voice as the rest of the page.</div>
+      <p>What isn't a placeholder: every rate and deadline in this suite is sourced, because getting one
+      wrong on a real production isn't hypothetical &mdash; it's a producer's real money and a performer's
+      real contract. That's the standard this was built to, from day one.</p>
+
       <h2>Every rate, cited</h2>
       <p>Every rate, threshold, and deadline in this suite is cited to its source &mdash; the actual union
       agreement, statute, or agency page. Estimates are labelled as estimates. No guessing, no "trust us."
