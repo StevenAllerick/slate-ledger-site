@@ -1135,4 +1135,41 @@ with open(os.path.join(OUT_DIR, "contact.html"), "w") as f:
     f.write(contact_html)
 print("contact.html written")
 
+# ------------------------------------------------------------------
+# sitemap.xml / robots.txt
+# ------------------------------------------------------------------
+
+SITE_URL = "https://slateandledger.net"
+SITEMAP_PAGES = (
+    ["index.html", "about.html", "help.html", "faq.html", "troubleshooting.html",
+     "terms.html", "contact.html"]
+    + [f"products/{p['slug']}.html" for p in PRODUCTS]
+    + ["thoughtline/index.html", "thoughtline/guide.html",
+       "thoughtline/terms.html", "thoughtline/privacy.html"]
+)
+
+sitemap_entries = "\n".join(
+    f"""  <url>
+    <loc>{SITE_URL}/{page if page != "index.html" else ""}</loc>
+  </url>"""
+    for page in SITEMAP_PAGES
+)
+sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{sitemap_entries}
+</urlset>
+"""
+with open(os.path.join(OUT_DIR, "sitemap.xml"), "w") as f:
+    f.write(sitemap_xml)
+print("sitemap.xml written")
+
+robots_txt = f"""User-agent: *
+Allow: /
+
+Sitemap: {SITE_URL}/sitemap.xml
+"""
+with open(os.path.join(OUT_DIR, "robots.txt"), "w") as f:
+    f.write(robots_txt)
+print("robots.txt written")
+
 print("Done.")
