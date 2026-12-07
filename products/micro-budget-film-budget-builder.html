@@ -147,6 +147,12 @@
   .price-line{ text-align:center; margin:40px 0 18px; }
   .price-line .amt{ font-family:var(--f-head); letter-spacing:.02em; font-size:48px; color:var(--gold); }
   .price-line .note{ display:block; font-family:var(--f-util); font-size:13px; color:var(--text-faint); margin-top:4px; }
+  .screenshot-frame{ max-width:66ch; margin:30px auto 0; padding:10px; border:1px solid var(--line);
+    border-radius:10px; background:#ffffff; }
+  .screenshot-frame img{ display:block; width:100%; height:auto; border-radius:4px; }
+  .screenshot-frame.dark{ background:var(--bg); }
+  .screenshot-caption{ margin:10px 2px 2px; font-family:var(--f-util); font-size:13px; color:var(--text-dim);
+    text-transform:none; letter-spacing:0; -webkit-text-stroke:0; text-align:center; }
   .notify{ text-align:center; max-width:520px; margin:8px auto 0; padding:26px 28px; border:1px solid var(--line);
     border-radius:10px; background:var(--surface); }
   .notify-kicker{ margin:0 0 6px; font-family:var(--f-head); letter-spacing:.14em; text-transform:uppercase;
@@ -243,6 +249,11 @@
         <p>Pick a tier your project doesn’t actually qualify for and it warns you immediately, not after you’ve built a whole budget on the wrong assumption. Every number is color-coded so you always know where it came from — a starting suggestion, something you entered, or a real union minimum.</p>
         <p>A financier-ready Top Sheet, an Actuals tab to track real spend once you’re shooting, and a Resources tab with real vendors and marketplaces — grouped to match your budget — for every placeholder line you still need to price out.</p>
         <p>Verified to recalculate identically in Excel, Google Sheets, and Apple Numbers. Your co-producer doesn’t have to use your software.</p>
+      </div>
+      
+      <div class="screenshot-frame">
+        <img src="../img/screenshots/micro-budget-film-budget-builder.png" alt="A real screenshot of Micro-Budget Film Budget Builder" loading="lazy">
+        <p class="screenshot-caption">The real Top Sheet, from the actual 2026-2027 Edition workbook.</p>
       </div>
 
       <div class="price-line">

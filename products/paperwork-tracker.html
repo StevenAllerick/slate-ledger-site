@@ -147,6 +147,12 @@
   .price-line{ text-align:center; margin:40px 0 18px; }
   .price-line .amt{ font-family:var(--f-head); letter-spacing:.02em; font-size:48px; color:var(--gold); }
   .price-line .note{ display:block; font-family:var(--f-util); font-size:13px; color:var(--text-faint); margin-top:4px; }
+  .screenshot-frame{ max-width:66ch; margin:30px auto 0; padding:10px; border:1px solid var(--line);
+    border-radius:10px; background:#ffffff; }
+  .screenshot-frame img{ display:block; width:100%; height:auto; border-radius:4px; }
+  .screenshot-frame.dark{ background:var(--bg); }
+  .screenshot-caption{ margin:10px 2px 2px; font-family:var(--f-util); font-size:13px; color:var(--text-dim);
+    text-transform:none; letter-spacing:0; -webkit-text-stroke:0; text-align:center; }
   .notify{ text-align:center; max-width:520px; margin:8px auto 0; padding:26px 28px; border:1px solid var(--line);
     border-radius:10px; background:var(--surface); }
   .notify-kicker{ margin:0 0 6px; font-family:var(--f-head); letter-spacing:.14em; text-transform:uppercase;
@@ -243,6 +249,11 @@
         <p>This tool does two things nothing else in this category does at all. It fills the actual paperwork — open the companion Filler in any browser, enter your production’s details once, and it fills WGA’s real filing packet, SAG-AFTRA’s Cast Clearance form, and the Exhibit G time report directly onto the unions’ own PDFs.</p>
         <p>For the forms the unions don’t provide a fillable version of at all, it generates a clean, correct equivalent. And the workbook itself tracks every deadline across every union in one chronological list, each one cited to where it actually comes from.</p>
         <p>The Filler also reads a Schedule Builder project file directly — company info, your full cast and crew, every location, and the whole shooting schedule come in at once. If you already built that in Schedule Builder, you're not re-typing it here.</p>
+      </div>
+      
+      <div class="screenshot-frame">
+        <img src="../img/screenshots/paperwork-tracker.png" alt="A real screenshot of Paperwork Tracker" loading="lazy">
+        <p class="screenshot-caption">The real Timeline — By Union tab. Every deadline's source is right there in the sheet.</p>
       </div>
 
       <div class="price-line">

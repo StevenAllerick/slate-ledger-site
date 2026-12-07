@@ -147,6 +147,12 @@
   .price-line{ text-align:center; margin:40px 0 18px; }
   .price-line .amt{ font-family:var(--f-head); letter-spacing:.02em; font-size:48px; color:var(--gold); }
   .price-line .note{ display:block; font-family:var(--f-util); font-size:13px; color:var(--text-faint); margin-top:4px; }
+  .screenshot-frame{ max-width:66ch; margin:30px auto 0; padding:10px; border:1px solid var(--line);
+    border-radius:10px; background:#ffffff; }
+  .screenshot-frame img{ display:block; width:100%; height:auto; border-radius:4px; }
+  .screenshot-frame.dark{ background:var(--bg); }
+  .screenshot-caption{ margin:10px 2px 2px; font-family:var(--f-util); font-size:13px; color:var(--text-dim);
+    text-transform:none; letter-spacing:0; -webkit-text-stroke:0; text-align:center; }
   .notify{ text-align:center; max-width:520px; margin:8px auto 0; padding:26px 28px; border:1px solid var(--line);
     border-radius:10px; background:var(--surface); }
   .notify-kicker{ margin:0 0 6px; font-family:var(--f-head); letter-spacing:.14em; text-transform:uppercase;
@@ -242,6 +248,11 @@
         <p>Almost nothing in this category models what happens after a film is finished — every budget tool stops at the wrap party. This one picks up from there.</p>
         <p>SAG-AFTRA residuals, calculated per performer across every category that actually applies at this budget size: free TV reruns, Pay TV/Basic Cable, Home Video/DVD, SVOD, foreign theatrical, and New Media/Ad-Supported Internet.</p>
         <p>WGA residuals at a real sourced rate for theatrical reuse, split automatically across credited writers. Plus a YouTube ad-revenue and profit-share calculator for a self-distributed release — the side of the business every other tool in this category ignores.</p>
+      </div>
+      
+      <div class="screenshot-frame">
+        <img src="../img/screenshots/residuals-revenue-tracker.png" alt="A real screenshot of Residuals & Self-Distribution Revenue Tracker" loading="lazy">
+        <p class="screenshot-caption">The real per-performer grid — every SAG-AFTRA revenue category, side by side.</p>
       </div>
 
       <div class="price-line">
