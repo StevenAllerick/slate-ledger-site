@@ -29,15 +29,15 @@ os.makedirs(PRODUCTS_DIR, exist_ok=True)
 
 CLAPPERBOARD = """
 <svg viewBox="0 0 100 100" aria-hidden="true">
-  <rect x="4" y="11" width="92" height="82" rx="6" fill="none" stroke="#F3EEE1" stroke-width="2.5"/>
-  <line x1="12" y1="41" x2="88" y2="41" stroke="#D9A93A" stroke-width="2.5"/>
-  <circle cx="19" cy="26" r="3" fill="#D9A93A"/>
-  <line x1="34" y1="17" x2="41" y2="35" stroke="#D9A93A" stroke-width="2.5"/>
-  <line x1="51" y1="17" x2="58" y2="35" stroke="#D9A93A" stroke-width="2.5"/>
-  <line x1="68" y1="17" x2="75" y2="35" stroke="#D9A93A" stroke-width="2.5"/>
-  <line x1="15" y1="54" x2="85" y2="54" stroke="#D9A93A" stroke-width="1.6" opacity=".8"/>
-  <line x1="15" y1="66" x2="85" y2="66" stroke="#D9A93A" stroke-width="1.6" opacity=".8"/>
-  <line x1="15" y1="78" x2="85" y2="78" stroke="#D9A93A" stroke-width="1.6" opacity=".8"/>
+  <rect x="4" y="11" width="92" height="82" rx="6" fill="none" stroke="#F1E6D2" stroke-width="2.5"/>
+  <line x1="12" y1="41" x2="88" y2="41" stroke="#D9A550" stroke-width="2.5"/>
+  <circle cx="19" cy="26" r="3" fill="#D9A550"/>
+  <line x1="34" y1="17" x2="41" y2="35" stroke="#D9A550" stroke-width="2.5"/>
+  <line x1="51" y1="17" x2="58" y2="35" stroke="#D9A550" stroke-width="2.5"/>
+  <line x1="68" y1="17" x2="75" y2="35" stroke="#D9A550" stroke-width="2.5"/>
+  <line x1="15" y1="54" x2="85" y2="54" stroke="#D9A550" stroke-width="1.6" opacity=".8"/>
+  <line x1="15" y1="66" x2="85" y2="66" stroke="#D9A550" stroke-width="1.6" opacity=".8"/>
+  <line x1="15" y1="78" x2="85" y2="78" stroke="#D9A550" stroke-width="1.6" opacity=".8"/>
 </svg>
 """
 
@@ -215,10 +215,10 @@ CSS = """
      Not theme-responsive on purpose: dark mode is the identity here, not a
      toggle — 2026's own web-design trend line agrees with that call. */
   :root{
-    --bg:#14161d; --surface:#1b1e27; --surface-raised:#20242e; --line:#2c2f3a;
-    --navy:#1F4E78; --slate:#17324b; --slate-line:#24567e;
-    --gold:#D9A93A; --gold-dim:#A9822A; --red:#C1442E; --green:#7BA383;
-    --text:#F3EEE1; --text-dim:#ABA391; --text-faint:#6E6857;
+    --bg:#15130F; --surface:#1C1915; --surface-raised:#221E18; --line:#332C22;
+    --copper:#6E4F39; --copper-shadow:#3D2E22; --copper-line:#5C4430;
+    --gold:#D9A550; --gold-dim:#A67A35; --red:#C1442E; --green:#7BA383;
+    --text:#F1E6D2; --text-dim:#B0A28C; --text-faint:#70634C;
     --f-display:'Georgia','Times New Roman',serif;
     --f-head:'Jost','Helvetica Neue',Helvetica,Arial,sans-serif;
     --f-body:'Simplifica','Avenir Next','Avenir','Mulish','Nunito Sans',system-ui,sans-serif;
@@ -273,8 +273,8 @@ CSS = """
   @keyframes chipfloat{ 0%{ transform:translateY(0); } 50%{ transform:translateY(-8px); } 100%{ transform:translateY(0); } }
   @media (prefers-reduced-motion: reduce){ .status-chip{ animation:none; } }
 
-  header.marquee{ background:var(--slate);
-    background-image:linear-gradient(180deg,#1a3a58,#17324b 62%,#142a40);
+  header.marquee{ background:var(--copper-shadow);
+    background-image:linear-gradient(180deg,#1a3a58,#3D2E22 62%,#142a40);
     border-bottom:2px solid var(--gold); margin:0 -24px; padding:22px 24px 26px;
     position:relative; overflow:hidden; }
   .sprockets{ position:absolute; top:0; left:0; right:0; height:12px;
@@ -372,8 +372,8 @@ CSS = """
   @media (max-width:640px){ .actors{ flex-wrap:wrap; } .actors-go{ width:100%; } }
   .cta-row{ text-align:center; margin:22px 0 8px; }
   .btn{ display:inline-block; font-family:var(--f-head); font-size:16px; letter-spacing:.06em;
-    text-transform:uppercase; padding:14px 28px; border-radius:5px; border:1px solid var(--slate-line); }
-  .btn.primary{ background:var(--navy); color:var(--text); }
+    text-transform:uppercase; padding:14px 28px; border-radius:5px; border:1px solid var(--copper-line); }
+  .btn.primary{ background:var(--copper); color:var(--text); }
   .btn.primary:hover{ border-color:var(--gold); text-decoration:none; }
   .btn.disabled{ background:var(--surface); color:var(--text-faint); border-color:var(--line); cursor:not-allowed; }
   .btn-note{ display:block; margin-top:10px; font-family:var(--f-util); font-size:11.5px; color:var(--text-faint); }
