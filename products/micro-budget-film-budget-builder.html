@@ -248,8 +248,7 @@
         <span class="note">2026-2027 Edition &mdash; one-time purchase, yours to keep</span>
       </div>
       <div class="cta-row">
-        <span class="btn disabled">Buy the $35 2026-2027 Edition</span>
-        <span class="btn-note">Store link goes live at launch.</span>
+        <button type="button" class="btn primary paddle-buy" data-price-id="pri_01m9p4cmkhtesqvzct9xkcgdjy" data-product-slug="micro-budget-film-budget-builder">Buy the $35 2026-2027 Edition</button>
       </div>
       
       <div class="quickstart-line">
@@ -257,12 +256,6 @@
         <span class="btn-note">See exactly how it works before you buy — one page, no signup.</span>
       </div>
       
-      <div class="notify">
-        <p class="notify-kicker">Store opens soon</p>
-        <h2 class="notify-head">Get told the day Micro-Budget Film Budget Builder is live</h2>
-        <p class="notify-sub">No account, no spam. One email, the day the store opens.</p>
-        <a class="btn primary" href="mailto:hello@slateandledger.net?subject=Notify%20me%20when%20the%20store%20opens&body=Let%20me%20know%20when%20Micro-Budget%20Film%20Budget%20Builder%20is%20live.">Email us to get notified</a>
-      </div>
 
       <footer>
     Slate &amp; Ledger is a product of The Allerick Dynasty Inc.<br>
@@ -279,5 +272,21 @@
     </div>
   </div>
   
+    <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+    <script>
+      Paddle.Environment.set("sandbox");
+      Paddle.Initialize({ token: "test_9910400e01e18d2d786ad7a5b05" });
+      document.querySelectorAll(".paddle-buy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          Paddle.Checkout.open({
+            items: [{ priceId: btn.dataset.priceId, quantity: 1 }],
+            customData: { product_slug: btn.dataset.productSlug },
+            settings: {
+              successUrl: "https://slateandledger.net/thank-you.html?product=" + encodeURIComponent(btn.dataset.productSlug)
+            }
+          });
+        });
+      });
+    </script>
 </body>
 </html>
