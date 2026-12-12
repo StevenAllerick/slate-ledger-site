@@ -254,31 +254,31 @@
         <p class="order">1 · Budget</p>
         <h3>Micro-Budget Film Budget Builder</h3>
         <p>It doesn’t just calculate your budget. It helps you build it.</p>
-        <span class="price">$35</span>
+        <span class="price">$40</span>
       </a>
       <a class="tool" href="products/episodic-series-budget-builder.html">
         <p class="order">2 · Budget</p>
         <h3>Episodic Series Budget Builder</h3>
         <p>Real per-episode and season-level costs, both — not one spreadsheet pretending to be the other.</p>
-        <span class="price">$35</span>
+        <span class="price">$40</span>
       </a>
       <a class="tool" href="products/schedule-builder.html">
         <p class="order">3 · Schedule</p>
         <h3>Schedule Builder</h3>
         <p>A real breakdown, a real stripboard, a real Day Out of Days — not a subscription.</p>
-        <span class="price">$35</span>
+        <span class="price">$40</span>
       </a>
       <a class="tool" href="products/paperwork-tracker.html">
         <p class="order">4 · Paperwork</p>
         <h3>Paperwork Tracker</h3>
         <p>Every SAG, WGA, DGA, and IATSE deadline, merged into one calendar — with its source cited.</p>
-        <span class="price">$35</span>
+        <span class="price">$40</span>
       </a>
       <a class="tool" href="products/residuals-revenue-tracker.html">
         <p class="order">5 · Residuals</p>
         <h3>Residuals & Self-Distribution Revenue Tracker</h3>
         <p>Real SAG-AFTRA and WGA residual formulas, plus a real self-distribution revenue split.</p>
-        <span class="price">$15</span>
+        <span class="price">$20</span>
       </a>
       </div>
 
@@ -291,19 +291,14 @@
       <div class="pitch">We know we could charge more. We built these to get more films made &mdash;
         make your fucking film.</div>
 
+
       <div class="price-line">
-        <span class="amt">$99</span>
+        <span class="amt">$120</span>
         <span class="note">the full suite, once &mdash; buy two tools and the other three are basically free</span>
       </div>
 
-      <div class="notify">
-        <p class="notify-kicker">Store opens soon</p>
-        <h2 class="notify-head">Not live for purchase yet &mdash; get told the day it is</h2>
-        <p class="notify-sub">No account, no spam, no list we sell. Send us your email and we'll write you
-          once, the day the store opens. That's it.</p>
-        <a class="btn primary" href="mailto:hello@slateandledger.net?subject=Notify%20me%20when%20the%20store%20opens&body=Let%20me%20know%20when%20the%20Slate%20%26%20Ledger%20store%20is%20live.">Email us to get notified</a>
-        <span class="btn-note">Opens your email client, addressed to hello@slateandledger.net</span>
-      </div>
+      <button type="button" class="btn primary paddle-buy" data-price-id="pri_01m9p5fggzbmzg8ak3n2x684e2"
+        data-product-slug="all-5-tools-bundle">Buy the $120 2026-2027 Edition &mdash; All 5 Tools</button>
 
       <hr class="rule">
 
@@ -332,5 +327,22 @@
   </footer>
     </div>
   </div>
+
+    <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+    <script>
+      Paddle.Environment.set("sandbox");
+      Paddle.Initialize({ token: "test_9910400e01e18d2d786ad7a5b05" });
+      document.querySelectorAll(".paddle-buy").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          Paddle.Checkout.open({
+            items: [{ priceId: btn.dataset.priceId, quantity: 1 }],
+            customData: { product_slug: btn.dataset.productSlug },
+            settings: {
+              successUrl: "https://slateandledger.net/thank-you.html?product=" + encodeURIComponent(btn.dataset.productSlug)
+            }
+          });
+        });
+      });
+    </script>
 </body>
 </html>
