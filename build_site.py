@@ -61,7 +61,7 @@ PRODUCTS = [
             "doesn’t have to use your software.",
         ],
         "buy_url": "",
-        "paddle_price_id": "",  # TODO: pri_... once created in the Paddle dashboard
+        "paddle_price_id": "pri_01m9p4cmkhtesqvzct9xkcgdjy",  # sandbox
         "quickstart": "Film Budget Builder - Quickstart.pdf",
         "screenshot": "micro-budget-film-budget-builder.png",
         "screenshot_caption": "The real Top Sheet, from the actual 2026-2027 Edition workbook.",
@@ -88,7 +88,7 @@ PRODUCTS = [
             "per season, a detail that’s easy to miss and expensive to get wrong.",
         ],
         "buy_url": "",
-        "paddle_price_id": "",  # TODO: pri_... once created in the Paddle dashboard
+        "paddle_price_id": "pri_01m9p4fyq0r5bq2kzecvr2z7x3",  # sandbox
         "quickstart": "Episodic Series Budget Builder - Quickstart.pdf",
         "screenshot": "episodic-series-budget-builder.png",
         "screenshot_caption": "The real Season Top Sheet — season total and the per-episode grid, together.",
@@ -117,7 +117,7 @@ PRODUCTS = [
             "Seeder can pull your cast straight out of it, too. One file, reused — not retyped.",
         ],
         "buy_url": "",
-        "paddle_price_id": "",  # TODO: pri_... once created in the Paddle dashboard
+        "paddle_price_id": "pri_01m9p4h72f4dzbe2390y9ss5tn",  # sandbox
         "quickstart": "Schedule Builder - Quickstart.pdf",
         "screenshot": "schedule-builder.png",
         "screenshot_caption": "The real stripboard — a sample script, auto-arranged, color-coded strips and all.",
@@ -147,7 +147,7 @@ PRODUCTS = [
             "that in Schedule Builder, you're not re-typing it here.",
         ],
         "buy_url": "",
-        "paddle_price_id": "",  # TODO: pri_... once created in the Paddle dashboard
+        "paddle_price_id": "pri_01m9p4jdevkbj1rsvazj8g78f8",  # sandbox
         "quickstart": "Paperwork Filler — Quickstart.pdf",
         "screenshot": "paperwork-tracker.png",
         "screenshot_caption": "The real Timeline — By Union tab. Every deadline's source is right there in the sheet.",
@@ -173,7 +173,7 @@ PRODUCTS = [
             "the side of the business every other tool in this category ignores.",
         ],
         "buy_url": "",
-        "paddle_price_id": "",  # TODO: pri_... once created in the Paddle dashboard
+        "paddle_price_id": "pri_01m9p4kjdxhh4f5ze0xf91e7j3",  # sandbox
         "quickstart": "Residuals & Self-Distribution Revenue Tracker - Quickstart.pdf",
         "screenshot": "residuals-revenue-tracker.png",
         "screenshot_caption": "The real per-performer grid — every SAG-AFTRA revenue category, side by side.",
@@ -188,7 +188,7 @@ SUITE_PRICE = "$99"
 # PRODUCTS above). PADDLE_ENVIRONMENT is "sandbox" for testing against a
 # Paddle sandbox account, or "" (omits Paddle.Environment.set entirely) once
 # switching to a live client-side token.
-PADDLE_CLIENT_TOKEN = ""  # TODO: test_... (sandbox) or live_... from Paddle dashboard
+PADDLE_CLIENT_TOKEN = "test_9910400e01e18d2d786ad7a5b05"  # sandbox client-side token
 PADDLE_ENVIRONMENT = "sandbox"
 
 # ------------------------------------------------------------------
