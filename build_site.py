@@ -22,24 +22,12 @@ PRODUCTS_DIR = os.path.join(OUT_DIR, "products")
 os.makedirs(PRODUCTS_DIR, exist_ok=True)
 
 # ------------------------------------------------------------------
-# The brand mark (used in the header on every page). Every product hero is a
-# real, licensed photo (or, for the residuals card, a bespoke graphic) in
-# img/ — see img/_raw and PROJECT history for the sourcing/compositing steps.
+# The brand mark (used in the header on every page): img/slate-and-ledger-mark-photoreal.png,
+# a transparent-background crop of the distressed photoreal clapperboard mark
+# (see branding/BRAND_GUIDE.md). Every product hero is a real, licensed photo
+# (or, for the residuals card, a bespoke graphic) in img/ — see img/_raw and
+# PROJECT history for the sourcing/compositing steps.
 # ------------------------------------------------------------------
-
-CLAPPERBOARD = """
-<svg viewBox="0 0 100 100" aria-hidden="true">
-  <rect x="4" y="11" width="92" height="82" rx="6" fill="none" stroke="#F1E6D2" stroke-width="2.5"/>
-  <line x1="12" y1="41" x2="88" y2="41" stroke="#D9A550" stroke-width="2.5"/>
-  <circle cx="19" cy="26" r="3" fill="#D9A550"/>
-  <line x1="34" y1="17" x2="41" y2="35" stroke="#D9A550" stroke-width="2.5"/>
-  <line x1="51" y1="17" x2="58" y2="35" stroke="#D9A550" stroke-width="2.5"/>
-  <line x1="68" y1="17" x2="75" y2="35" stroke="#D9A550" stroke-width="2.5"/>
-  <line x1="15" y1="54" x2="85" y2="54" stroke="#D9A550" stroke-width="1.6" opacity=".8"/>
-  <line x1="15" y1="66" x2="85" y2="66" stroke="#D9A550" stroke-width="1.6" opacity=".8"/>
-  <line x1="15" y1="78" x2="85" y2="78" stroke="#D9A550" stroke-width="1.6" opacity=".8"/>
-</svg>
-"""
 
 # ------------------------------------------------------------------
 # Product data — taglines/descriptions/prices are pulled verbatim or near-
@@ -274,15 +262,14 @@ CSS = """
   @media (prefers-reduced-motion: reduce){ .status-chip{ animation:none; } }
 
   header.marquee{ background:var(--copper-shadow);
-    background-image:linear-gradient(180deg,#1a3a58,#3D2E22 62%,#142a40);
+    background-image:linear-gradient(180deg,#6E4F39,#3D2E22 62%,#15130F);
     border-bottom:2px solid var(--gold); margin:0 -24px; padding:22px 24px 26px;
     position:relative; overflow:hidden; }
   .sprockets{ position:absolute; top:0; left:0; right:0; height:12px;
     background-image:repeating-linear-gradient(90deg,var(--gold-dim) 0 7px,transparent 7px 24px); opacity:.45; }
-  .brandline{ display:flex; align-items:center; gap:11px; }
-  .brandline svg{ width:28px; height:28px; display:block; flex:0 0 auto; }
-  .brandline .wm{ font-family:var(--f-display); font-size:13px; letter-spacing:.32em;
-    color:var(--text); display:inline-block; transform:scaleX(1.06); transform-origin:left; opacity:.92; }
+  .brandline{ display:flex; align-items:center; gap:5px; }
+  .brandline svg, .brandline img{ width:28px; height:28px; display:block; flex:0 0 auto; }
+  .brandline .wm{ height:19px; width:auto; display:block; }
   nav.crumb{ margin-top:10px; }
   nav.crumb a{ font-family:var(--f-util); font-size:12.5px; color:var(--text-dim); }
   nav.crumb a:hover{ color:var(--gold); }
@@ -433,8 +420,8 @@ def brandline(depth="", current=""):
     return f"""<header class="marquee">
     <div class="sprockets"></div>
     <div class="brandline">
-      {CLAPPERBOARD}
-      <span class="wm">SLATE &amp; LEDGER</span>
+      <img src="{depth}img/slate-and-ledger-mark-photoreal.png" alt="" width="28" height="28" aria-hidden="true">
+      <img class="wm" src="{depth}img/slate-and-ledger-wordmark.png" alt="Slate &amp; Ledger">
     </div>
     <nav class="crumb">{" &middot; ".join(links)}</nav>
   </header>
