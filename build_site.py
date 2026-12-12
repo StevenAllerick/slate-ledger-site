@@ -46,7 +46,7 @@ PRODUCTS = [
         "subhead": "It doesn’t just calculate your budget. It helps you build it.",
         "hero_img": "camera-hero",
         "hero_alt": "A vintage cine camera",
-        "price": "$35",
+        "price": "$40",
         "paragraphs": [
             "A full single-feature budget with real 2026 SAG-AFTRA tiers — Micro-Budget, Student Film, SPA, "
             "UPA, MPA, LBA, and New Media (Deferred) — each explained right where you fill it in, not buried "
@@ -61,7 +61,7 @@ PRODUCTS = [
             "doesn’t have to use your software.",
         ],
         "buy_url": "",
-        "paddle_price_id": "pri_01m9p4cmkhtesqvzct9xkcgdjy",  # sandbox
+        "paddle_price_id": "pri_01m9p570vbfavtdayaqb36ssh9",  # sandbox
         "quickstart": "Film Budget Builder - Quickstart.pdf",
         "screenshot": "micro-budget-film-budget-builder.png",
         "screenshot_caption": "The real Top Sheet, from the actual 2026-2027 Edition workbook.",
@@ -75,7 +75,7 @@ PRODUCTS = [
         "subhead": "Real per-episode and season-level costs, both — not one spreadsheet pretending to be the other.",
         "hero_img": "tv-hero",
         "hero_alt": "A vintage dark television set",
-        "price": "$35",
+        "price": "$40",
         "paragraphs": [
             "Budgeting a series in a single-project tool means picking a lie to live with: treat every cost as "
             "season-long and your per-episode economics are wrong, or treat everything as per-episode and you "
@@ -88,7 +88,7 @@ PRODUCTS = [
             "per season, a detail that’s easy to miss and expensive to get wrong.",
         ],
         "buy_url": "",
-        "paddle_price_id": "pri_01m9p4fyq0r5bq2kzecvr2z7x3",  # sandbox
+        "paddle_price_id": "pri_01m9p58x93q1v77v2aff43j658",  # sandbox
         "quickstart": "Episodic Series Budget Builder - Quickstart.pdf",
         "screenshot": "episodic-series-budget-builder.png",
         "screenshot_caption": "The real Season Top Sheet — season total and the per-episode grid, together.",
@@ -101,7 +101,7 @@ PRODUCTS = [
         "subhead": "A real breakdown, a real stripboard, a real Day Out of Days — not a subscription.",
         "hero_img": "hourglass-hero",
         "hero_alt": "A backlit hourglass with flowing sand",
-        "price": "$35",
+        "price": "$40",
         "paragraphs": [
             "Drop in your actual script — Final Draft (.fdx) or Fountain, not a flattened PDF — and it reads "
             "every scene: INT/EXT, day or night, the set, page length, and who’s speaking.",
@@ -117,7 +117,7 @@ PRODUCTS = [
             "Seeder can pull your cast straight out of it, too. One file, reused — not retyped.",
         ],
         "buy_url": "",
-        "paddle_price_id": "pri_01m9p4h72f4dzbe2390y9ss5tn",  # sandbox
+        "paddle_price_id": "pri_01m9p59j66q6cexedhm28jesca",  # sandbox
         "quickstart": "Schedule Builder - Quickstart.pdf",
         "screenshot": "schedule-builder.png",
         "screenshot_caption": "The real stripboard — a sample script, auto-arranged, color-coded strips and all.",
@@ -131,7 +131,7 @@ PRODUCTS = [
         "subhead": "Every SAG, WGA, DGA, and IATSE deadline, merged into one calendar — with its source cited.",
         "hero_img": "laptop-hero",
         "hero_alt": "An open laptop",
-        "price": "$35",
+        "price": "$40",
         "paragraphs": [
             "A first-time producer’s real fear: a SAG filing deadline, a WGA packet due date, an IATSE notice "
             "window — four unions, four separate paperwork tracks, none of them coordinated with each other.",
@@ -147,7 +147,7 @@ PRODUCTS = [
             "that in Schedule Builder, you're not re-typing it here.",
         ],
         "buy_url": "",
-        "paddle_price_id": "pri_01m9p4jdevkbj1rsvazj8g78f8",  # sandbox
+        "paddle_price_id": "pri_01m9p5a5t5eaqjd7gv7qz926wm",  # sandbox
         "quickstart": "Paperwork Filler — Quickstart.pdf",
         "screenshot": "paperwork-tracker.png",
         "screenshot_caption": "The real Timeline — By Union tab. Every deadline's source is right there in the sheet.",
@@ -161,7 +161,7 @@ PRODUCTS = [
         "subhead": "Real SAG-AFTRA and WGA residual formulas, plus a real self-distribution revenue split.",
         "hero_img": "card-hero",
         "hero_alt": "A dark Slate & Ledger member card",
-        "price": "$15",
+        "price": "$20",
         "paragraphs": [
             "Almost nothing in this category models what happens after a film is finished — every budget tool "
             "stops at the wrap party. This one picks up from there.",
@@ -173,14 +173,15 @@ PRODUCTS = [
             "the side of the business every other tool in this category ignores.",
         ],
         "buy_url": "",
-        "paddle_price_id": "pri_01m9p4kjdxhh4f5ze0xf91e7j3",  # sandbox
+        "paddle_price_id": "pri_01m9p5b3w05fzhxekeecbhgmht",  # sandbox
         "quickstart": "Residuals & Self-Distribution Revenue Tracker - Quickstart.pdf",
         "screenshot": "residuals-revenue-tracker.png",
         "screenshot_caption": "The real per-performer grid — every SAG-AFTRA revenue category, side by side.",
     },
 ]
 
-SUITE_PRICE = "$99"
+SUITE_PRICE = "$120"
+SUITE_PADDLE_PRICE_ID = "pri_01m9p5fggzbmzg8ak3n2x684e2"  # sandbox
 
 # Paddle.js checkout. Leave PADDLE_CLIENT_TOKEN empty to keep every product's
 # Buy button in its current "disabled, store opens soon" state — flipping
@@ -467,6 +468,54 @@ tool_cards = "\n".join(f"""      <a class="tool" href="products/{p['slug']}.html
         <span class="price">{p['price']}</span>
       </a>""" for p in PRODUCTS)
 
+suite_checkout_live = bool(PADDLE_CLIENT_TOKEN and SUITE_PADDLE_PRICE_ID)
+if suite_checkout_live:
+    suite_cta_block = f"""
+      <div class="price-line">
+        <span class="amt">{SUITE_PRICE}</span>
+        <span class="note">the full suite, once &mdash; buy two tools and the other three are basically free</span>
+      </div>
+
+      <button type="button" class="btn primary paddle-buy" data-price-id="{SUITE_PADDLE_PRICE_ID}"
+        data-product-slug="all-5-tools-bundle">Buy the {SUITE_PRICE} 2026-2027 Edition &mdash; All 5 Tools</button>"""
+else:
+    suite_cta_block = f"""
+      <div class="price-line">
+        <span class="amt">{SUITE_PRICE}</span>
+        <span class="note">the full suite, once &mdash; buy two tools and the other three are basically free</span>
+      </div>
+
+      <div class="notify">
+        <p class="notify-kicker">Store opens soon</p>
+        <h2 class="notify-head">Not live for purchase yet &mdash; get told the day it is</h2>
+        <p class="notify-sub">No account, no spam, no list we sell. Send us your email and we'll write you
+          once, the day the store opens. That's it.</p>
+        <a class="btn primary" href="mailto:hello@slateandledger.net?subject=Notify%20me%20when%20the%20store%20opens&body=Let%20me%20know%20when%20the%20Slate%20%26%20Ledger%20store%20is%20live.">Email us to get notified</a>
+        <span class="btn-note">Opens your email client, addressed to hello@slateandledger.net</span>
+      </div>"""
+
+suite_paddle_block = ""
+if suite_checkout_live:
+    suite_env_call = (
+        f'Paddle.Environment.set("{PADDLE_ENVIRONMENT}");\n      ' if PADDLE_ENVIRONMENT else ""
+    )
+    suite_paddle_block = f"""
+    <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+    <script>
+      {suite_env_call}Paddle.Initialize({{ token: "{PADDLE_CLIENT_TOKEN}" }});
+      document.querySelectorAll(".paddle-buy").forEach(function (btn) {{
+        btn.addEventListener("click", function () {{
+          Paddle.Checkout.open({{
+            items: [{{ priceId: btn.dataset.priceId, quantity: 1 }}],
+            customData: {{ product_slug: btn.dataset.productSlug }},
+            settings: {{
+              successUrl: "https://slateandledger.net/thank-you.html?product=" + encodeURIComponent(btn.dataset.productSlug)
+            }}
+          }});
+        }});
+      }});
+    </script>"""
+
 index_html = f"""<!DOCTYPE html>
 <html lang="en">
 {head(
@@ -523,19 +572,7 @@ index_html = f"""<!DOCTYPE html>
       <div class="pitch">We know we could charge more. We built these to get more films made &mdash;
         make your fucking film.</div>
 
-      <div class="price-line">
-        <span class="amt">{SUITE_PRICE}</span>
-        <span class="note">the full suite, once &mdash; buy two tools and the other three are basically free</span>
-      </div>
-
-      <div class="notify">
-        <p class="notify-kicker">Store opens soon</p>
-        <h2 class="notify-head">Not live for purchase yet &mdash; get told the day it is</h2>
-        <p class="notify-sub">No account, no spam, no list we sell. Send us your email and we'll write you
-          once, the day the store opens. That's it.</p>
-        <a class="btn primary" href="mailto:hello@slateandledger.net?subject=Notify%20me%20when%20the%20store%20opens&body=Let%20me%20know%20when%20the%20Slate%20%26%20Ledger%20store%20is%20live.">Email us to get notified</a>
-        <span class="btn-note">Opens your email client, addressed to hello@slateandledger.net</span>
-      </div>
+{suite_cta_block}
 
       <hr class="rule">
 
@@ -553,6 +590,7 @@ index_html = f"""<!DOCTYPE html>
       {footer()}
     </div>
   </div>
+{suite_paddle_block}
 </body>
 </html>
 """
