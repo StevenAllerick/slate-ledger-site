@@ -61,6 +61,7 @@ PRODUCTS = [
             "doesn’t have to use your software.",
         ],
         "buy_url": "",
+        "paddle_price_id": "",  # TODO: pri_... once created in the Paddle dashboard
         "quickstart": "Film Budget Builder - Quickstart.pdf",
         "screenshot": "micro-budget-film-budget-builder.png",
         "screenshot_caption": "The real Top Sheet, from the actual 2026-2027 Edition workbook.",
@@ -87,6 +88,7 @@ PRODUCTS = [
             "per season, a detail that’s easy to miss and expensive to get wrong.",
         ],
         "buy_url": "",
+        "paddle_price_id": "",  # TODO: pri_... once created in the Paddle dashboard
         "quickstart": "Episodic Series Budget Builder - Quickstart.pdf",
         "screenshot": "episodic-series-budget-builder.png",
         "screenshot_caption": "The real Season Top Sheet — season total and the per-episode grid, together.",
@@ -115,6 +117,7 @@ PRODUCTS = [
             "Seeder can pull your cast straight out of it, too. One file, reused — not retyped.",
         ],
         "buy_url": "",
+        "paddle_price_id": "",  # TODO: pri_... once created in the Paddle dashboard
         "quickstart": "Schedule Builder - Quickstart.pdf",
         "screenshot": "schedule-builder.png",
         "screenshot_caption": "The real stripboard — a sample script, auto-arranged, color-coded strips and all.",
@@ -144,6 +147,7 @@ PRODUCTS = [
             "that in Schedule Builder, you're not re-typing it here.",
         ],
         "buy_url": "",
+        "paddle_price_id": "",  # TODO: pri_... once created in the Paddle dashboard
         "quickstart": "Paperwork Filler — Quickstart.pdf",
         "screenshot": "paperwork-tracker.png",
         "screenshot_caption": "The real Timeline — By Union tab. Every deadline's source is right there in the sheet.",
@@ -169,6 +173,7 @@ PRODUCTS = [
             "the side of the business every other tool in this category ignores.",
         ],
         "buy_url": "",
+        "paddle_price_id": "",  # TODO: pri_... once created in the Paddle dashboard
         "quickstart": "Residuals & Self-Distribution Revenue Tracker - Quickstart.pdf",
         "screenshot": "residuals-revenue-tracker.png",
         "screenshot_caption": "The real per-performer grid — every SAG-AFTRA revenue category, side by side.",
@@ -176,6 +181,15 @@ PRODUCTS = [
 ]
 
 SUITE_PRICE = "$99"
+
+# Paddle.js checkout. Leave PADDLE_CLIENT_TOKEN empty to keep every product's
+# Buy button in its current "disabled, store opens soon" state — flipping
+# this on only takes effect once a product also has a paddle_price_id (see
+# PRODUCTS above). PADDLE_ENVIRONMENT is "sandbox" for testing against a
+# Paddle sandbox account, or "" (omits Paddle.Environment.set entirely) once
+# switching to a live client-side token.
+PADDLE_CLIENT_TOKEN = ""  # TODO: test_... (sandbox) or live_... from Paddle dashboard
+PADDLE_ENVIRONMENT = "sandbox"
 
 # ------------------------------------------------------------------
 # Shared HTML shell
@@ -414,6 +428,7 @@ def brandline(depth="", current=""):
         link("Troubleshooting", f"{depth}troubleshooting.html", "troubleshooting"),
         link("FAQ", f"{depth}faq.html", "faq"),
         link("Terms", f"{depth}terms.html", "terms"),
+        link("Privacy", f"{depth}privacy.html", "privacy"),
         link("Contact", f"{depth}contact.html", "contact"),
         link("For actors: Thoughtline", f"{depth}thoughtline/index.html", "thoughtline"),
     ]
@@ -436,6 +451,7 @@ def footer(depth=""):
     <a href="{depth}troubleshooting.html">Troubleshooting</a> &middot;
     <a href="{depth}faq.html">FAQ</a> &middot;
     <a href="{depth}terms.html">Terms of Sale</a> &middot;
+    <a href="{depth}privacy.html">Privacy Policy</a> &middot;
     <a href="{depth}contact.html">Contact</a> &middot;
     <a href="{depth}thoughtline/index.html">For actors: Thoughtline</a></span>
   </footer>"""
@@ -566,7 +582,15 @@ for p in PRODUCTS:
     else:
         h1 = p["name"]
 
-    if p["buy_url"]:
+    checkout_live = bool(PADDLE_CLIENT_TOKEN and p.get("paddle_price_id"))
+    if checkout_live:
+        cta = (
+            f'<button type="button" class="btn primary paddle-buy" '
+            f'data-price-id="{p["paddle_price_id"]}" data-product-slug="{p["slug"]}">'
+            f'Buy the {p["price"]} 2026-2027 Edition</button>'
+        )
+        notify_block = ""
+    elif p["buy_url"]:
         cta = f'<a class="btn primary" href="{p["buy_url"]}">Buy the {p["price"]} 2026-2027 Edition</a>'
         notify_block = ""
     else:
@@ -578,6 +602,28 @@ for p in PRODUCTS:
         <p class="notify-sub">No account, no spam. One email, the day the store opens.</p>
         <a class="btn primary" href="mailto:hello@slateandledger.net?subject=Notify%20me%20when%20the%20store%20opens&body=Let%20me%20know%20when%20{urlquote(p['name'])}%20is%20live.">Email us to get notified</a>
       </div>"""
+
+    paddle_block = ""
+    if checkout_live:
+        env_call = (
+            f'Paddle.Environment.set("{PADDLE_ENVIRONMENT}");\n      ' if PADDLE_ENVIRONMENT else ""
+        )
+        paddle_block = f"""
+    <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+    <script>
+      {env_call}Paddle.Initialize({{ token: "{PADDLE_CLIENT_TOKEN}" }});
+      document.querySelectorAll(".paddle-buy").forEach(function (btn) {{
+        btn.addEventListener("click", function () {{
+          Paddle.Checkout.open({{
+            items: [{{ priceId: btn.dataset.priceId, quantity: 1 }}],
+            customData: {{ product_slug: btn.dataset.productSlug }},
+            settings: {{
+              successUrl: "https://slateandledger.net/thank-you.html?product=" + encodeURIComponent(btn.dataset.productSlug)
+            }}
+          }});
+        }});
+      }});
+    </script>"""
 
     quickstart_block = ""
     if p.get("quickstart"):
@@ -638,6 +684,7 @@ for p in PRODUCTS:
       {footer(depth="../")}
     </div>
   </div>
+  {paddle_block}
 </body>
 </html>
 """
