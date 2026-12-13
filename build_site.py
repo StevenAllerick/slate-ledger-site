@@ -403,6 +403,10 @@ CSS = """
   .sources{ font-family:var(--f-util); font-size:13.5px; color:var(--text-dim); line-height:2; }
   .contact-block{ text-align:center; margin:48px 0; }
   .contact-block .email{ font-family:var(--f-head); font-size:28px; letter-spacing:.03em; }
+  .contact-block .phone{ display:block; margin-top:10px; font-family:var(--f-util); font-size:16px;
+    letter-spacing:.04em; color:var(--text-dim); }
+  .contact-block .phone a{ color:var(--text-dim); }
+  .contact-block .phone a:hover{ color:var(--gold); }
 """
 
 
@@ -1112,61 +1116,98 @@ terms_html = f"""<!DOCTYPE html>
       California) &mdash; effective date to be set at launch. Applies to all Slate &amp; Ledger products
       (the Digital Indie Production Desk product line) unless a specific product states otherwise.</p>
 
-      <h2>1. What you're buying</h2>
+      <h2>1. Who is selling</h2>
+      <p>Our order process is conducted by our online reseller <strong>Paddle.com</strong>. Paddle.com is
+      the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles
+      returns. Paddle handles payment, sales tax and VAT, receipts, invoices, and refund payments under its
+      own buyer terms, which you will see at checkout. We provide the product itself (the license) in these
+      Terms of Sale.</p>
+
+      <h2>2. What you're buying</h2>
       <p>A digital spreadsheet/software product delivered as a file download. You're purchasing a
       <strong>license to use</strong> the product, not the underlying design, formulas, structure, or content.</p>
 
-      <h2>2. License grant &mdash; what you may do</h2>
+      <h2>3. License grant &mdash; what you may do</h2>
       <p>Use the product for your own film, video, or television productions, including commercial
       productions. Edit, customize, and fill it in with your own production's data. Make personal backup
       copies. Share a completed budget or filled-in output with your own collaborators, investors, or team as
       part of running your production.</p>
 
-      <h2>3. What you may not do</h2>
+      <h2>4. What you may not do</h2>
       <p>Without separate written permission: resell, redistribute, sublicense, or give away the product
       itself (the blank/unfilled template, or any substantial copy of its structure, formulas, or design) to
       any third party, for money or for free. Use the product, or any substantial part of its structure,
-      formulas, or content, to build, train, or offer a competing commercial product or service. Remove or
-      obscure any branding or license notice. Claim authorship of the product as your own.</p>
+      formulas, or content, to build, train, or offer a competing commercial product or service, including an
+      AI model or tool. Remove or obscure any branding or license notice. Claim authorship of the product as your own.</p>
       <p>Each license is for one purchaser's own productions. Want multiple people using it independently
       across different productions? Contact us about a multi-seat license.</p>
 
-      <h2>4. No professional advice</h2>
+      <h2>5. No professional advice</h2>
       <p>Slate &amp; Ledger products provide research and planning estimates only. They are not legal,
       financial, tax, or production advice, and do not guarantee accuracy for any specific production. Always
       confirm current requirements directly with the relevant union, guild, government agency, or a qualified
       entertainment attorney or accountant before relying on any figure for a real production.</p>
 
-      <h2>5. No warranty</h2>
-      <p>Provided "as is" and "as available," without warranty of any kind, express or implied.</p>
+      <h2>6. Unions, guilds, and other names</h2>
+      <p>The product mentions unions, guilds, agencies, and companies such as SAG-AFTRA, DGA, IATSE, ACTRA,
+      UK Equity, film commissions, and festivals, so you can find and use their published rules.
+      <strong>Slate &amp; Ledger and The Allerick Dynasty Inc. are not affiliated with, endorsed by, or
+      sponsored by any of them.</strong> Their names and trademarks belong to their owners. The products do
+      not replace their official agreements, rate sheets, or forms, and those official documents always
+      prevail if they differ from our summary.</p>
 
-      <h2>6. Limitation of liability</h2>
-      <p>To the maximum extent permitted by law, The Allerick Dynasty Inc. is not liable for any direct, indirect,
+      <h2>7. No warranty</h2>
+      <p>Except for the refund provisions in Section 9, provided "as is" and "as available," without
+      warranty of any kind, express or implied, including any implied warranty of merchantability, fitness
+      for a particular purpose, or non-infringement.</p>
+
+      <h2>8. Limitation of liability</h2>
+      <p>To the maximum extent permitted by law, The Allerick Dynasty Inc. is not liable for any indirect,
       incidental, special, consequential, or exemplary damages arising from the purchase or use of a Slate
       &amp; Ledger product. <strong>Total liability for any claim is limited to the amount actually paid for
       that product.</strong></p>
 
-      <h2>7. Refunds</h2>
-      <p>Digital goods &mdash; no refunds once downloaded, except for a broken file we can't fix. Email us
-      and we'll make it right.</p>
+      <h2>9. Refunds</h2>
+      <p><strong>Fourteen (14)-day refund.</strong> If a product is not right for you, email us within
+      fourteen (14) days of purchase for a full refund, no questions asked. If a file is broken and we
+      cannot fix it, we will refund you even after the fourteen (14) days.</p>
+      <p>Paddle will process refunds to your original payment method. When a purchase is refunded, its
+      license ends, so you must then delete the product files. You will not receive any future corrections
+      or upgrade pricing for that product.</p>
+      <p>This refund promise is in addition to any rights you have under the law in your jurisdiction, such
+      as the EU and UK right to cancel a digital purchase.</p>
 
-      <h2>8. Editions and updates</h2>
+      <h2>10. Discounts and promotions</h2>
+      <p>From time to time, we may offer discount codes, bundles, launch prices, or upgrade prices. Unless
+      the offer says otherwise: one code per order, with no cash value and not combinable with other codes;
+      a discount will not be applied after you've bought the product; offers may end at any time and price
+      changes do not entitle you to a partial refund; student, school, and union discounts may require proof
+      of eligibility.</p>
+
+      <h2>11. Editions and updates</h2>
       <p>Each product is sold as a dated Edition. Your purchase is a one-time purchase of that Edition: yours
       to keep and use offline indefinitely, not a subscription. Corrections within an Edition are free to
       that Edition's owners. A new Edition (e.g. a renegotiated union agreement) is a separate purchase, at a
       reduced upgrade price for owners of the immediately prior Edition where offered. Your existing Edition
       keeps working regardless.</p>
 
-      <h2>9. Changes to these terms</h2>
+      <h2>12. Resolving problems</h2>
+      <p>If something goes wrong, please email us first and we will try to fix it within thirty (30) days.
+      If we cannot resolve it, either of us may bring a claim in small claims court. Otherwise, any lawsuit
+      must be brought in the state or federal courts located in Los Angeles County, California.</p>
+
+      <h2>13. Changes to these terms</h2>
       <p>We may update these Terms of Sale from time to time. The version in effect at the time of your
       purchase applies to that purchase.</p>
 
-      <h2>10. Governing law</h2>
+      <h2>14. Governing law</h2>
       <p>These terms are governed by the laws of the State of California, without regard to conflict-of-law
-      principles.</p>
+      principles. This does not take away any consumer protections you have under the laws of your
+      jurisdiction.</p>
 
-      <h2>11. Contact</h2>
-      <p>Questions about these terms, licensing, or a refund: <a href="mailto:hello@slateandledger.net">hello@slateandledger.net</a>.</p>
+      <h2>15. Contact</h2>
+      <p>Questions about these terms, licensing, or a refund: <a href="mailto:hello@slateandledger.net">hello@slateandledger.net</a>
+      or <a href="tel:+13479894357">(347) 989-4357</a>.</p>
 
       <div class="callout">This page is a first draft, not a substitute for review by a qualified attorney
       before relying on it for real commercial sales at volume.</div>
@@ -1192,6 +1233,7 @@ contact_html = f"""<!DOCTYPE html>
     <div class="fade-3">
       <div class="contact-block">
         <a class="email" href="mailto:hello@slateandledger.net">hello@slateandledger.net</a>
+        <span class="phone">Buyer support by phone: <a href="tel:+13479894357">(347) 989-4357</a></span>
       </div>
       <div class="prose">
         <p style="text-align:center">Questions about a product, a licensing question, a refund, or which
